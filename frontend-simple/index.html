@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Voting DApp</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 800px; margin: 40px auto; }
+      section { border: 1px solid #ddd; padding: 16px; border-radius: 12px; margin-bottom: 16px; }
+      label { display: block; margin-top: 8px; }
+      input { padding: 8px; width: 100%; margin-top: 4px; }
+      button { padding: 10px 14px; cursor: pointer; margin-top: 10px; }
+      ul { padding-left: 18px; }
+      .muted { color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Voting DApp</h1>
+    <button id="connect">Connect MetaMask</button>
+    <div id="account" class="muted"></div>
+
+    <section>
+      <h2>Add Candidate (representate)</h2>
+      <label>Candidate Name <input id="name" placeholder="e.g., Alice" /></label>
+      <label>Age <input id="age" type="number" placeholder="30" /></label>
+      <label>Candidate ID <input id="cid" placeholder="govt-id or any string" /></label>
+      <button id="add">Add Candidate</button>
+      <div id="addStatus" class="muted"></div>
+    </section>
+
+    <section>
+      <h2>Candidates</h2>
+      <button id="load">Load Candidates</button>
+      <ul id="list"></ul>
+    </section>
+
+    <section>
+      <h2>Vote</h2>
+      <label>Candidate Name <input id="voteName" placeholder="Alice" /></label>
+      <button id="voteBtn">Vote</button>
+      <div id="voteStatus" class="muted"></div>
+    </section>
+
+    <section>
+      <h2>Winner</h2>
+      <button id="winnerBtn">Get Winner</button>
+      <div id="winner"></div>
+    </section>
+
+    <!-- Ethers (UMD) attaches to window.ethers -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js"></script>
+    <!-- Our app (ES module) -->
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
